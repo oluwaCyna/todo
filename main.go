@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"path/filepath"
 	"strconv"
 	"strings"
 	"text/tabwriter"
@@ -15,7 +16,12 @@ import (
 )
 
 func main() {
-	const taskData = "tasks.json"
+	taskData, err := getTaskFilePath()
+
+	if err != nil {
+		log.Fatal(err)
+	}
+
 	args := os.Args
 	if len(args) < 2 {
 		fmt.Println("Please provide a command")
@@ -93,6 +99,22 @@ func main() {
 	default:
 		fmt.Println("Unknown command")
 	}
+}
+
+func getTaskFilePath() (string, error) {
+	configDir, err := os.UserConfigDir()
+	if err != nil {
+		return "", err
+	}
+
+	appDir := filepath.Join(configDir, "gotask")
+
+	err = os.MkdirAll(appDir, 0755)
+	if err != nil {
+		return "", err
+	}
+
+	return filepath.Join(appDir, "tasks.json"), nil
 }
 
 func normalizeInput(input string) (map[string]string, error) {

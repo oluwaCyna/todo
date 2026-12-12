@@ -53,7 +53,7 @@ go mod tidy
 Run the application:
 
 ```bash
-go run . 
+go run .
 ```
 
 ## Usage
@@ -126,12 +126,12 @@ The application prompts you to enter the new value.
 
 Supported properties:
 
-| Property | Description |
-|---|---|
-| title | Update task title |
+| Property    | Description             |
+| ----------- | ----------------------- |
+| title       | Update task title       |
 | description | Update task description |
-| priority | Update task priority |
-| duedate | Update task due date |
+| priority    | Update task priority    |
+| duedate     | Update task due date    |
 
 Examples:
 
@@ -152,7 +152,17 @@ Deletes the task with the specified ID.
 
 ## Data Persistence
 
-Tasks are stored locally in a `tasks.json` file.
+Tasks are stored locally in a JSON file named `tasks.json`.
+
+The application automatically creates the storage directory if it doesn't exist.
+
+The file is stored in the user's configuration directory:
+
+- **Windows:** `%AppData%\gotask\tasks.json`
+- **Linux:** `~/.config/gotask/tasks.json`
+- **macOS:** `~/Library/Application Support/gotask/tasks.json`
+
+Your tasks remain saved between application runs, and you don't need to run the application from a specific directory.
 
 The application uses Go's `encoding/json` package to serialize and deserialize task data.
 
@@ -160,14 +170,14 @@ Example task structure:
 
 ```json
 [
-    {
-        "ID": 1,
-        "Title": "Learn Go",
-        "Description": "Build a CLI task manager",
-        "Priority": 5,
-        "DueDate": "2026-12-20",
-        "Completed": false
-    }
+  {
+    "ID": 1,
+    "Title": "Learn Go",
+    "Description": "Build a CLI task manager",
+    "Priority": 5,
+    "DueDate": "2026-12-20",
+    "Completed": false
+  }
 ]
 ```
 
