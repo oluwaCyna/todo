@@ -11,7 +11,7 @@ This project was created as part of my journey learning Go, exploring its standa
 - Update existing task properties.
 - Delete tasks.
 - Mark tasks as completed.
-- Mark completed tasks as pending.
+- Mark completed tasks as uncompleted.
 - Assign priorities to tasks (1–5).
 - Set task descriptions and due dates.
 - Persist tasks locally using JSON.
@@ -114,7 +114,7 @@ Replace `1` with the ID of the task you want to complete.
 go run . uncomplete 1
 ```
 
-Marks the specified task as pending again.
+Marks the specified task as uncompleted again.
 
 ### 5. Update a task
 
@@ -209,7 +209,7 @@ Potential features for future versions:
 
 - Search tasks by title.
 - Filter tasks by priority.
-- Filter completed and pending tasks.
+- Filter completed and uncompleted tasks.
 - Sort tasks by due date.
 - Detect overdue tasks.
 - Improve input parsing with CSV support.
